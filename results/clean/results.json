@@ -1,0 +1,93 @@
+{
+  "engine_revision": "ec7f3ac9ab33e46b136eb5ab6a76c4d81f57c7f1",
+  "source_archive_sha256": "21e88c79dbbec249a91b093b56f375a3248a9bbe80c5fb19d42c0849f148aa66",
+  "science_repo": "ErikFeng/DeepSeek-R1-Distill-Llama-70B-Science-Q4_K_M-GGUF",
+  "science_revision": "edf49b94c91a9b3a39e2d28202db3d35e2e30f5c",
+  "public_bf16_repo": "unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF",
+  "public_bf16_revision": "732dd974083ea5877d7b6d788b36fe7c2e5eab36",
+  "matrix_url": "https://raw.githubusercontent.com/Phangzs/science-calibrated-llm-quantization/36193863bbd23c42d6d1206b773bd587769f33f4/imatrix/imatrix_generic.dat",
+  "matrix_sha256": "2ccfc8bf95635fdd44d1d89aa70fb29acfc313860363bf317e37fd55ecb2f45a",
+  "eval_sha256": "d6007a7dda1f611b28a8a04d3d4714f08e793660611a27de3bb65e9eaca072c2",
+  "tokens_sha256_le_int32": "e9fe8bc785f8324a53f3304a8ce85a94eb2e1746db9f9b0a424c038807b31371",
+  "models": {
+    "science": {
+      "source": "ErikFeng · published",
+      "files": [
+        {
+          "name": "DeepSeek-R1-Distill-Llama-70B-Q4_K_M-science.gguf",
+          "bytes": 42520395904,
+          "sha256": "4c3f95ce354c01b4dea496b225131147140ba0b3da0add226a831477a6dce649"
+        }
+      ]
+    },
+    "bf16": {
+      "source": "Unsloth · public BF16",
+      "files": [
+        {
+          "name": "DeepSeek-R1-Distill-Llama-70B-BF16-00001-of-00003.gguf",
+          "bytes": 49875751872,
+          "sha256": "fc1ac1c04f008cd0ea92ef96930944f4ddff69dd5ebb4023b9a071d1a1d7329b"
+        },
+        {
+          "name": "DeepSeek-R1-Distill-Llama-70B-BF16-00002-of-00003.gguf",
+          "bytes": 49779949088,
+          "sha256": "b63874e798d1517188ee5cc623ee1769e8d56816e8ff2fd64dbb455c9d879639"
+        },
+        {
+          "name": "DeepSeek-R1-Distill-Llama-70B-BF16-00003-of-00003.gguf",
+          "bytes": 41462214912,
+          "sha256": "e2ba6dcec0c9c5e3a445deafca3dda4c1f6618e4815a6a3ff161727d6dec0a1e"
+        }
+      ]
+    },
+    "generic": {
+      "source": "Rebuilt Q4_K_M · archived WikiText matrix",
+      "files": [
+        {
+          "name": "DeepSeek-R1-Distill-Llama-70B-Q4_K_M-generic.gguf",
+          "bytes": 42520396448,
+          "sha256": "2af4fe23d87c57663f1211d24c838371e441efe1ba1544a3fa4c3abd230ddb32"
+        }
+      ]
+    }
+  },
+  "scores": {
+    "science": {
+      "ppl": 2.6097,
+      "reported_se": 0.04361,
+      "prompt_tokens_per_second": 196.5,
+      "chunks": 58,
+      "scored_targets": 14790,
+      "gpu_layers": 40
+    },
+    "bf16": {
+      "ppl": 2.6125,
+      "reported_se": 0.04381,
+      "prompt_tokens_per_second": 121.79,
+      "chunks": 58,
+      "scored_targets": 14790,
+      "gpu_layers": 40
+    },
+    "generic": {
+      "ppl": 2.6112,
+      "reported_se": 0.04368,
+      "prompt_tokens_per_second": 171.88,
+      "chunks": 58,
+      "scored_targets": 14790,
+      "gpu_layers": 40
+    }
+  },
+  "gpu": "NVIDIA A100 80 GB PCIe",
+  "perplexity_args": [
+    "-c",
+    "512",
+    "-b",
+    "2048",
+    "--chunks",
+    "-1",
+    "-ngl",
+    "40"
+  ],
+  "records": 128,
+  "tokens_including_bos": 29801
+}

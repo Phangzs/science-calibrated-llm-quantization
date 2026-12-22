@@ -17,3 +17,8 @@ models/
 *.bin
 
 data/raw/
+
+# Keep archived calibration and measurements separate from local rebuilds.
+imatrix/full/
+results/local-*/
+!results/clean/ppl-*.log

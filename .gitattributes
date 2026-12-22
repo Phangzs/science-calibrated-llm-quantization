@@ -1,0 +1,4 @@
+# Keep the benchmark bytes stable, including spaces and the inter-record separator.
+data/eval_science_clean.txt -text whitespace=-blank-at-eol,-blank-at-eof
+data/eval_science_clean.manifest.json text eol=lf
+data/science_calibration.txt text eol=lf

@@ -1,0 +1,10 @@
+llama_model_loader: - kv  40:                   quantize.imatrix.dataset str              = data/generic_calibration.txt
+llama_model_loader: - kv  41:             quantize.imatrix.entries_count i32              = 560
+llama_model_loader: - kv  42:              quantize.imatrix.chunks_count i32              = 4204
+print_info: file type   = Q4_K - Medium
+print_info: model params     = 70.55 B
+load_tensors: offloaded 40/81 layers to GPU
+perplexity: calculating perplexity over 58 chunks, n_ctx=512, batch_size=2048, n_seq=4
+[1]3.7495,[2]2.9189,[3]2.5975,[4]2.8267,[5]2.8757,[6]2.7817,[7]2.8580,[8]2.8393,[9]2.6817,[10]2.6567,[11]2.6955,[12]2.6861,[13]2.6425,[14]2.7450,[15]2.6857,[16]2.6606,[17]2.6509,[18]2.6665,[19]2.7019,[20]2.6852,[21]2.6775,[22]2.6579,[23]2.6219,[24]2.6272,[25]2.6237,[26]2.6666,[27]2.7065,[28]2.6738,[29]2.6799,[30]2.6662,[31]2.6327,[32]2.6504,[33]2.6366,[34]2.6222,[35]2.6345,[36]2.6529,[37]2.6493,[38]2.6604,[39]2.6971,[40]2.7032,[41]2.7167,[42]2.7241,[43]2.7401,[44]2.7532,[45]2.7651,[46]2.7698,[47]2.7902,[48]2.7620,[49]2.7192,[50]2.6856,[51]2.6673,[52]2.6714,[53]2.6613,[54]2.6257,[55]2.6188,[56]2.6119,[57]2.6142,[58]2.6112,
+Final estimate: PPL = 2.6112 +/- 0.04368
+llama_perf_context_print: prompt eval time =  172772.10 ms / 29696 tokens (    5.82 ms per token,   171.88 tokens per second)

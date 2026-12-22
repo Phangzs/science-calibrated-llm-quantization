@@ -1,10 +1,13 @@
-cd ~/science-quant/llama.cpp/build
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p imatrix/full
 
-./bin/llama-imatrix \
-  -m ../../models/DeepSeek-R1-Distill-Llama-70B-f16.gguf \
-  -f ../../data/generic_calibration.txt \
-  --chunk 512 \
+# -c sets the window length. The singular --chunk flag skips initial windows.
+./llama.cpp/build/bin/llama-imatrix \
+  -m "${BF16_MODEL:-models/DeepSeek-R1-Distill-Llama-70B-f16.gguf}" \
+  -f data/generic_calibration.txt \
+  -c 512 --chunks -1 \
   -ngl 40 \
   --save-frequency 50 \
-  -o ../../imatrix/imatrix_generic.dat
-
+  -o imatrix/full/imatrix_generic.dat

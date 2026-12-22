@@ -1,0 +1,784 @@
+{
+  "source": "https://huggingface.co/datasets/meta-math/MetaMathQA/resolve/aa4f34d3d2d3231299b5b03d9b3e5a20da45aa18/MetaMathQA-395K.json",
+  "prefix_bytes": 33554432,
+  "prefix_sha256": "81e86530523a3f863a3c43f1234963cc1220aaf3485cd7d91f70138900d92202",
+  "calibration_sha256": "a081cc3f219bb13fe97601f2e272db8799bba5ab1eb74a01d67cfab1135761e5",
+  "published_calibration_rows": 2001,
+  "excluded_train_rows_inclusive_1_based": [
+    1,
+    20001
+  ],
+  "method": "First eligible records in source order. Block query and original_question in a shared set, also block duplicate responses. NFKC, casefold, collapse whitespace.",
+  "num_records": 128,
+  "eval_sha256": "d6007a7dda1f611b28a8a04d3d4714f08e793660611a27de3bb65e9eaca072c2",
+  "records": [
+    {
+      "row": 20007,
+      "type": "GSM_SV",
+      "original_question_sha256": "b9fe1a0c69b97e4ad7c80582542193bc83460b3554999bc46ba23e3f38a7556b",
+      "record_sha256": "4e9e2203a61563d2f9a9d1eeeb0ba393c25d53817946226cedaac4fe2c3902fe"
+    },
+    {
+      "row": 20011,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "2ea5be8382971441beb154bd04976b36da8489b277f4f779c5f3f0b86dfb5073",
+      "record_sha256": "85e35f462dccf972e2016a81d49eea6a004838d8cbe6572ceb7a200b03ccf484"
+    },
+    {
+      "row": 20014,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "b05354eb1b85fbd03007a7b8a0e876ef35dd4080738c4656002b6d0c1f8a934e",
+      "record_sha256": "90f8a104d9e2d243fb8af508bfc45313284cc55b4134bcf2f86393fbb48245e3"
+    },
+    {
+      "row": 20020,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "2a613de10fee4ca4863cd0c4b3677a146c9bc217fd13627ada2bd96733bb56e0",
+      "record_sha256": "066a6fd79ac2145819f91312367281d266ef4b35265c98fb1e64be77f9f85450"
+    },
+    {
+      "row": 20021,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "d7150aa0889eda4b43ee546c406b0cfb93441036e5f9d389db2de04cc886e80c",
+      "record_sha256": "acac7dceb2cb8fc273deb469801fe12a9e922545002c8a3b27c36b0e3d0d0197"
+    },
+    {
+      "row": 20032,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "25477bf20bb57f7e567e97ff70421e09adda0ef0faffecbcf158d2f76201a304",
+      "record_sha256": "e3c18dc00eaaf0c43d1c83d995380f6a88897573e19d43ce07e7fc63fbcd37bd"
+    },
+    {
+      "row": 20039,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "cf644b44c31b2440f20052b36150184394bd910c66be85038b310e53679ad187",
+      "record_sha256": "78bbfcd9affc71ddd5dcb9baf16b9b446ff4ed2a520a8ebe1bc9bd7bc8feeaf0"
+    },
+    {
+      "row": 20041,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "3719de02383bd835fe58a0adb9c10a6616c34cbf4988f4049b6dfc5908935f95",
+      "record_sha256": "d9314c9a3735e869ec6a60786ee1630d9c07b06c5fea3ef139588b1e5ae86a8c"
+    },
+    {
+      "row": 20043,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "ea6e3bbfe49332fb059e80edf0133eebca97b87cbe5320139e7df26f352e923f",
+      "record_sha256": "e9cf0f97a041fb4541e1067add579d28747dc7f04e4663b86d10cd93306a4da7"
+    },
+    {
+      "row": 20044,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "ce46a432d22c231533497d04730039baa4b28afdcf426ca290191a7ce396db3f",
+      "record_sha256": "ec421cb773c78758c75aa5fbc4fb470e487087936b19545e31fcb71f2f09eefd"
+    },
+    {
+      "row": 20056,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "242ac532e1527b01527ffb072134b1934ceb620c1d4846ac85a52a722cd85485",
+      "record_sha256": "599eb49961b2aa0e0501459ca8df5dd5eb2b4e3c9f29cf89c4cce5c9b53b6edc"
+    },
+    {
+      "row": 20072,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "85504f80789ab80304af40ffe9e9ea7772cf915f2cc9db503d5d89fd9a14a198",
+      "record_sha256": "5d2a645c3f6a994960bae4e4691af34212ec9c38a542ca46bcbca9bffc8f9f5e"
+    },
+    {
+      "row": 20077,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "dc54c9216b9c06f83fe98ea41546c5c26943ab836e930ae3809788c795b5ac28",
+      "record_sha256": "47da2f9384416ff19d03861a712b50054c068903fe32543888009699689302a6"
+    },
+    {
+      "row": 20080,
+      "type": "MATH_SV",
+      "original_question_sha256": "60cf173c6c5d0ff1cb588cb66e0e6943b37cb1176010cb7e2482381f907aa9f2",
+      "record_sha256": "9ff1cc477e428fddc37b2909fcf48c3ce4ae9dc2389810d9c42c55e1909de968"
+    },
+    {
+      "row": 20095,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "86bc4d185d53066faab9aaa13bab7845697bb2ea47fe49dee53fedeaf91e8da4",
+      "record_sha256": "5bac7eb57d6006e433bb732c1b224c613d6bd1afb76fcdfde485c34b26dee799"
+    },
+    {
+      "row": 20118,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "e17bc3983bf8cd19c6e6306d56bdcaeaa73864fee490f1878905fe99bad0bb83",
+      "record_sha256": "53120e1695dd8e512d294c8a0f0177b5217789ae056d0e3dc731eb1816a196e4"
+    },
+    {
+      "row": 20119,
+      "type": "GSM_SV",
+      "original_question_sha256": "69acabda0d397af584b8a9d8b6d1c06ed404b6fa19dbf4f8e519b41fe6ad7f14",
+      "record_sha256": "b8e00174f5b3b5ec04a3db644121965f3a1d8dfe16de713fab141a069453cf3d"
+    },
+    {
+      "row": 20124,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "2413fb8f00f2c998f4d6607dc264878990c72526cdf1c69f4fea03a811febd17",
+      "record_sha256": "aaaa362347a8f055cdb58c6e436ff8b575eb1c2f7c08c0c843e70b90aac62ad7"
+    },
+    {
+      "row": 20125,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "2bb74d9a432ae81d9aa21198f8afafde2d633c313d24420129fd67abb3c709f3",
+      "record_sha256": "a41264cec20f118a8dd200a5f534792b5dd345519d8dd56eef9826fe23cf8eda"
+    },
+    {
+      "row": 20126,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "81fb84c423f6194fb0dca79fb7946f6c1d027b9c5fcdc334933e2c65fdfa2b1e",
+      "record_sha256": "18568b5c735125998a58ab09c9aab13bc92f3193f9abad8535176e12ad60a878"
+    },
+    {
+      "row": 20138,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "78133a5b1ae59668373925ef61b1d0a1d25e7bc587afd5de8ac84bf818dd1a22",
+      "record_sha256": "0ed61b880d3051a6bf9ed9ce372d97dcbacf3b02d8349614e6f6ca6e314fe1d4"
+    },
+    {
+      "row": 20143,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "8de6a4bb69bb4b235b12911399e760a6b888cd7767b7ef449ee0e25ae215df95",
+      "record_sha256": "bc1ed10df8478ef7442143c4a373be5705c0f2599c7fd369a1977ce39ee9ae41"
+    },
+    {
+      "row": 20145,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "94b0ebb564b587263761640f0ee28b498d6a5dd1f80fc05efe1f506539ce574f",
+      "record_sha256": "859613fee024b978c46b1cc9b73fab4b1094b639ac9646db6d6ae1800fa9aea6"
+    },
+    {
+      "row": 20148,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "f83f2a9af309d495e8aae6f2d090f0912dfc528e85c3cc5b574338190020157c",
+      "record_sha256": "e87a32841fbbd4bd88c4930d0345101cccc413f77c52b407cbb635f30868596e"
+    },
+    {
+      "row": 20151,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "e3186f966d2eda1db0c4a8bbf0320839ae008dbf2aca1176662613770f92a300",
+      "record_sha256": "652e742c36fa1be921a2a57e31d6ad0594adddf4593e8d599adb8e66ab5e17f2"
+    },
+    {
+      "row": 20153,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "078c996f1dae1e691f5aadabdebc2d3ccab4ee146624c9aa3bd99b817c622cb9",
+      "record_sha256": "e2312cfdd67ffe66a7a3facfa28429125c63faeffb1a0aa1c68a63d0ab95688f"
+    },
+    {
+      "row": 20156,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "45e4bd0a861f26be39b576dafd9dd9f0cc74007d69fa78be2a4aa29c583bdfe0",
+      "record_sha256": "cd09ac408f9eb59fba0131ed4028c207360185a2aa83f6d3589abea7e515c34b"
+    },
+    {
+      "row": 20167,
+      "type": "GSM_SV",
+      "original_question_sha256": "ae8bc1d8ab3df6565b3ad6c7dd736e14ab9cd8b2ac495c582f10a9ab6cb01f1f",
+      "record_sha256": "5b0412707a4e7ddaa7e6e46584dea3fc0a1a970d5d38fcff7681fdaf70e4e69d"
+    },
+    {
+      "row": 20169,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "ba98cc2cbba67c00986a9d50b5e4180f137219a6b369a0e7198f706cf5eddc58",
+      "record_sha256": "bc259ab551362d66df885cd9cad9031eec9456da5819143b8a46708ee01bab4e"
+    },
+    {
+      "row": 20170,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "c44b4d4d24f5d1630a8d03fa6fb814b6cb78a3cfacd097504355b9ffdeb741fe",
+      "record_sha256": "d5f490eddc6c223c74706f8122c365de81bfa9860edf60c31e180a0b6d52fb83"
+    },
+    {
+      "row": 20177,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "a177996821d5d14dd71eee63815edffabaf95de19d0c0099d14c19f67a09c89c",
+      "record_sha256": "105ebf9ef969a1eadd49350fbb898ec3c65f4a668e75cd1a3960b97c34dd848e"
+    },
+    {
+      "row": 20181,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "eaadff0c0b404cabda12ee2ba1e15364f276e263880e2f717ac92a97bc329bd6",
+      "record_sha256": "0d6de1036f46c6d5c6c49a56038bcb6c37c5243956687dc14eb21f04ebf82e9c"
+    },
+    {
+      "row": 20185,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "c5e765d441b8b90494c3e73ad15a76d60c844efa16929ecba30139a1ebb2e8e8",
+      "record_sha256": "3de6a75f41fec9f1c73b76459e4ffbfc46f61bc2a6b5d0f79afff5424800cc36"
+    },
+    {
+      "row": 20188,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "5a8b529cefae3c2ad41238907a127e3bf623afc5ebf6b550779558f9c304b192",
+      "record_sha256": "2ecfe2babce51affe8c7c4c7686242a54efcd8243c6610a628f59eeb978bce40"
+    },
+    {
+      "row": 20191,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "c7085a0d887b1d5dff6291278438f8d68c575ce7490189850956be01065b8536",
+      "record_sha256": "d9de1d9a981b7a52944b38601cba2dd1b80ac97219b6e854b389cbbea28ae21c"
+    },
+    {
+      "row": 20204,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "dece2589735ca5566f806ac699e407824d0da4522d251e11bf82f937e25db5b8",
+      "record_sha256": "0a7ea3ddf3cf5094c153f806e2a872216b6af07d87ea42167502d1f64bf6c6a5"
+    },
+    {
+      "row": 20205,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "1cd761b6f245d77da10fe923983fa7ed2788059971b369dcc27fb65c14d472e1",
+      "record_sha256": "b432ec481ab8fa1c7e4cc1b8dc1d495691424bb7acdd2146aabe43e1b761ccf3"
+    },
+    {
+      "row": 20210,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "6a0b90c0f43e128db2cf4de1e1b2160c203c2fd0e61261a45d4746bf8e586623",
+      "record_sha256": "683bc90f35024f9497ea218e85b1cec86a881644e7edf95b56db59e4b7ae9669"
+    },
+    {
+      "row": 20214,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "80152b8961a2064dfbed794adfb9cf44703519bc948587c0905e3174aa589c03",
+      "record_sha256": "2d4feba91e99a090b456bcd1fe3e78e66479577e1d6169c36a5199fa1c4fd071"
+    },
+    {
+      "row": 20218,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "1159187f5c7d37cf7fafda636516dd29a93e36504c55a1e227981cf4b328b0c8",
+      "record_sha256": "a81352b2a6bad17648787404c8913d4f53ffbe4e4e7683f4e0a03dfde53900a5"
+    },
+    {
+      "row": 20221,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "8a8355fb0388387aa6b5efbee3138effe74288d5d68ebe2ca3e8df2a57660ece",
+      "record_sha256": "85e308b08a7aad2a0cd81c67085459b0adf392697cf4b399b8dd30e86cc41d91"
+    },
+    {
+      "row": 20222,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "4b26be12d79da9ea0a7d50c8d981017c5f95821f6e29500e0b9f82b49aadcac7",
+      "record_sha256": "2a941a2dd869f9c3e46776fef171085623b665a6d95f6ddb23a1bb9362d9907a"
+    },
+    {
+      "row": 20228,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "f88503aa8c2f114752b7c2f0371e86fce8ac73eaafffdf954ee13d1c9ab1d61b",
+      "record_sha256": "bec55a5e5c0ffedf21decdad3075dcc391f70aec86c91c1d9cac25da530062ec"
+    },
+    {
+      "row": 20231,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "b64edfec07eff69511d408e17a84b1343067c218348a5552e79d6abaedcb5925",
+      "record_sha256": "8255e395f040cfda63f54390c63f8dae4682a035bb125b79955c8667df3863da"
+    },
+    {
+      "row": 20233,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "6f64a56e91df84291c42be7fde1a9247d50adb9c49169c976caf4532fb22ec3d",
+      "record_sha256": "ab77f2ca9d0ac78b0c3b243126bbad98383962783b02f6230d3619196d8021b2"
+    },
+    {
+      "row": 20235,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "7e711d0654b709295003b141f0a70756a0778452b8a886e05c0f9b2292cd1988",
+      "record_sha256": "739d874aba369de9d93252ef5a84249b8411d57011ae740e8705338706bc57f7"
+    },
+    {
+      "row": 20236,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "145a5c2084923789d473f4da2bb1c32bb94dbc91f8a6f7850644e50913f6619a",
+      "record_sha256": "ff6d38c38b8467d7f5eef89dbcb198c0a2cac5152594c19fa51d40df8fa3c99f"
+    },
+    {
+      "row": 20250,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "2c9081c80903c7e0687b4459286260185160eb4c4a64fa37792d59e904907e6a",
+      "record_sha256": "9148da116046987cf43361c3f9b78f5c6d5c91f2e6720bcd3052cadfa38a0a34"
+    },
+    {
+      "row": 20260,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "514e0c3a8fe9dde5a47bd404e859f1744ec829e4432703e36aaf257d19470131",
+      "record_sha256": "e88f11f569f84b9cb37587509f602ed9f40bc0521e1ab583c2a1681a8e1780d3"
+    },
+    {
+      "row": 20264,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "cc4a64cf4a2851bcef609212ec632e92936d4d41f8e374763e3978799487ad35",
+      "record_sha256": "362638fd77ab56cd0feb727b3316ed0b6430ac680081a32ee5f73e4e693d4d85"
+    },
+    {
+      "row": 20268,
+      "type": "MATH_FOBAR",
+      "original_question_sha256": "f6de228bf96e65819edbcb94dc78038d7afe4b90fbae9bc908dc0129d99f8a45",
+      "record_sha256": "8173d017e66ed35ac263a26a5b1ca989b1eb0b8af87a312f1fc234fa38488317"
+    },
+    {
+      "row": 20276,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "882f47ff91aa3b5eda20b64e01c10afa3cf29eab6a89d50a780845749cb9f71c",
+      "record_sha256": "533eda8e4b4ef2c94565791c11b1d884edf0decb9c2b08d1a41bb30a0547c75a"
+    },
+    {
+      "row": 20285,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "cc15d1223bdef165f4789239a27e19c1995c06df2df5ac42342bd9ee27875ed9",
+      "record_sha256": "23f4b3dc660385d7398536cafcce6d669786052a5297c7cd97b531e0933582d4"
+    },
+    {
+      "row": 20291,
+      "type": "MATH_FOBAR",
+      "original_question_sha256": "64ecf6e5f14134955f656c3698c522082f84c59c78fdc4881b19f24699fc8c7b",
+      "record_sha256": "b7f9d23ced4bae65e67c204bd401d2b63f38de73c1c56671917e7bd33168bc37"
+    },
+    {
+      "row": 20303,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "94bff91c29f0589d2cc8261969ab715a0f110b000bc35190187fa572de6d040e",
+      "record_sha256": "25239c1272705c4614fc83e4fed66551a6542acedd47c3cbacdc97eebb746e82"
+    },
+    {
+      "row": 20306,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "f56938a0d38357dc1d35610e176308cbbb802c809eaae38a930b4040218c64ea",
+      "record_sha256": "1c5218e738d18a7ffc17b1886548849062b0a6f6500827f02fa1959f0f270411"
+    },
+    {
+      "row": 20319,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "b67c3f7554772ee1723442a0e81fff8f4eb173c54b2e6cf1253cf4cbb567370e",
+      "record_sha256": "37a56ed99cb5e8c099df1ae53f423b58da4289979c90c88206351bef13fc4165"
+    },
+    {
+      "row": 20329,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "62e269eb54631617d4d5a63298adebca8852c40a005ae6b8f8238513fbd141c2",
+      "record_sha256": "6df8021291aa06554330052603e9f9548180f2e3cb8a2476cfaaed09ad879911"
+    },
+    {
+      "row": 20345,
+      "type": "MATH_FOBAR",
+      "original_question_sha256": "a7ecff7b1361c09d9c10ee5a6c355c84a25bdd866f03489c1edbe8acaf31a174",
+      "record_sha256": "3cfbfa1f9c802c6e23549d3047efd2700be77b7fc74351040618ac038fd064c7"
+    },
+    {
+      "row": 20349,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "778478434d0deb0d42ba278526c098979f8e2ff8bc21ccf3839eca142535c9c0",
+      "record_sha256": "6f6b187cc9ca158ff2d6f91c38b00f3eb75b14249e0d5609ccfdfdb7e767058e"
+    },
+    {
+      "row": 20371,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "ebccf2ab729f62801f90f9bd062bbcfd7dfbca210425caaa5a774b4fcd6310a0",
+      "record_sha256": "898f98943ada465f79b5301871d7c22dcf5d2bcfbf0261a498519fc047005960"
+    },
+    {
+      "row": 20374,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "8d526bd6da2b2965e35e8dd98c1430fda72346bc200e9a6dc06f71ddc96e5e2a",
+      "record_sha256": "35cf61e462866b6ca233ead8b05ce8e88d1843fdee3a94eaf272fbfda87b5435"
+    },
+    {
+      "row": 20377,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "8cba28143fadf6530149e6c2f8793dac3aba18761f2f5a1986a6ade4ceb3caea",
+      "record_sha256": "e20b4761d4771040f3468ce54986f1ad0a8e398e2f14c64f9aebd9897bc54393"
+    },
+    {
+      "row": 20379,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "1418b57eafd6eb7465838d11a5c454656372256b25a35d0e9cb47c8a7e0672c0",
+      "record_sha256": "2523f9a8447d8aef6e1df8cf68e4aee4253d6ee0b43b5ff81209f291472bf7ee"
+    },
+    {
+      "row": 20384,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "522fdb0bf14b1fd2d0af1c11c2c8eeda1a7d94964b27353f6a9f477ca26bd5a4",
+      "record_sha256": "f2f06bf7a6aa61cca4d924befcf5c745008843a5d7eace5ea490e4626169fa80"
+    },
+    {
+      "row": 20385,
+      "type": "MATH_FOBAR",
+      "original_question_sha256": "32b865f0bd302d8914722bd9a2e72e8c7acc12d08d7e6fa30af6a09e5d278c6c",
+      "record_sha256": "122b2ec15496f7aa05f1ef169f9b95cf34532be77b2de0281ebc514247a85037"
+    },
+    {
+      "row": 20388,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "8d9ff00a9241c2b49323b90fb2c214e113857d78172c8f6a70606f0120590e7e",
+      "record_sha256": "18162392d6abf631057d0232bebcb7a34d07f351e8159a0d8650b308a5f9eb2c"
+    },
+    {
+      "row": 20397,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "7c6b1d2196ae71a38d2514cb3ba28b63ae24bca8f00396c1e19d23d8a48e700a",
+      "record_sha256": "cead4946186526335009f43c0732690e485d5f59cd73723052fc41891b536fae"
+    },
+    {
+      "row": 20427,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "c418ee3c80a1e2729a5c7017bd8e5ee1705843c4f24a5e70f64f71a37d9c65fc",
+      "record_sha256": "e698800a3e1e871bb89e58b012945835abbfccce370244ccbe505d59800322ed"
+    },
+    {
+      "row": 20429,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "a680e58961b6fb019a5e6efae3feaa2ed14a21b45c22a3102f9ede7361208fea",
+      "record_sha256": "7e535f3591f17d45e27a284e72ee98be1f797866f9879927029ffe4a7d0b61d7"
+    },
+    {
+      "row": 20433,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "14fbeb2c8126775bb7a9d40b995e70fde1976b39aee407181dd0a714508d8f7c",
+      "record_sha256": "ecca23830bc3e1b36a036e7153e086696c88dfcebfe4c6cfb0b497a9218fbe68"
+    },
+    {
+      "row": 20438,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "e381a35aff5e6785a5c0d9dc600ca9aba24943a014c2f86569d4a076516be1d8",
+      "record_sha256": "b8341d31772b24e242fabe63cf4e437b837e20fde8b5580a742ef22f3ff799b7"
+    },
+    {
+      "row": 20442,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "d819660d95bc98fab93db2159c92a6f7cc53a79d7b19fb787606da6d8bb084cd",
+      "record_sha256": "723c3e204472f18b55c27652ca452d489aeca678339cd874c4f2e923302a6f7c"
+    },
+    {
+      "row": 20454,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "12bb8ab5a0b0a3651da58b359f039f647ce7ca8a59c783e9e9465c7a160a45b0",
+      "record_sha256": "98566409f81743ad0b2a8f7afde1d7bc1d0461b16b38e059e0bfeda102f94be3"
+    },
+    {
+      "row": 20458,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "f4d5a32891c15721a792884fc4421018c4055f60fd115b1f91ba5baa8a25030d",
+      "record_sha256": "fd8e2db78feafd33b5aeb0e70b4502b7e517e1dfb90b0876c2e9eebec9ca1433"
+    },
+    {
+      "row": 20463,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "2d1e9d7732ce1955cee37349a6c864f02de5ad4574401f6f918c75f2a22a3f5b",
+      "record_sha256": "faf1bd68161bdbb587e30fbfc01b68227142306bd0ec948ee9239c30a735a04b"
+    },
+    {
+      "row": 20469,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "b2a9f5ea463e55ce2898bcd7841f58c3a5821b43ad6c23a827fe20587bb6fcbf",
+      "record_sha256": "e53fe2cd5a49a49b7d025ade848aabb4600ca9e008633891d79022f7b9e726cb"
+    },
+    {
+      "row": 20479,
+      "type": "GSM_SV",
+      "original_question_sha256": "a80125fe0d5c6bfee40dc05c83f60106605cbee52db35df0c328113cd51b5500",
+      "record_sha256": "9e8573ea43a1fd9c6fa7b602ffc7c77231117fe0076f2c9268088dc08b891272"
+    },
+    {
+      "row": 20480,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "a7b40b811df5213372f635b90472870044e6b314a7a98a7812c8dcc1c2adf283",
+      "record_sha256": "9015c461924a62b38e74cf34ea8b759991a700c6dda8f9e618761871cdf496fa"
+    },
+    {
+      "row": 20485,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "44accf76d91bcfb1d0024197ba08dec93e442fd021418c8d55bfd752f0550413",
+      "record_sha256": "762fee64fa70377a195284239cbadf935da651353050e509fcd17d807700041c"
+    },
+    {
+      "row": 20493,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "91983ffbe2098a900146a08c98fd78b353a25fed39b0f8c4b01cf442e653baf8",
+      "record_sha256": "311bcd70183438e598e4f7a886320a09817f1302de44a476a00e8dca56192100"
+    },
+    {
+      "row": 20497,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "b99e7a7f975d052142413899dea1e27cecf0ca7cae5a2b2a76f783ae4825bbca",
+      "record_sha256": "2d6db5064c3aa3363217b4391f09ca12a23d7d37216064f8a0074528508877ec"
+    },
+    {
+      "row": 20498,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "d938ae94c684f84c5ae959c744ef5bb7b84c39d8e6ec69ba5d84993541bd0ce9",
+      "record_sha256": "ac0c67a4fbc1cbe9468f2ec185282a11504da2537c43b51aaf802b1a80ba2eb3"
+    },
+    {
+      "row": 20508,
+      "type": "GSM_SV",
+      "original_question_sha256": "a7bd0753d36a4110815d80b46e59eccb1676d31db4f5f98803c7536d6cb3ee85",
+      "record_sha256": "c9eb817208c8a0b1ef9f8ade887d762edea3c043ac8b5f4a05aa4afa7bb3a44e"
+    },
+    {
+      "row": 20511,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "50bbe6ad85470f59a6b69d8fa0be356235d8b191f6cd96efc4b5a8b651f922d2",
+      "record_sha256": "2963cedc5f4d2593c152e397f8a0b4692d49b6c374897fc1542ce3e43952f3bb"
+    },
+    {
+      "row": 20522,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "124454bdc11263b86c5a618e9978a8fc477fd07da400b7d30e4d9f7efef84e6e",
+      "record_sha256": "9af4afe590330de0f90ed53c54a3b193f0fe178934f653834b1077b13834e7a2"
+    },
+    {
+      "row": 20524,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "bb4943cacc89c762b2ee322ef508fcc74ac97f072a5904cf8839d4d1eb24b5e5",
+      "record_sha256": "b3fbb4680c5e68293da23b4895c504c5f869019056861b3c53ac78fe590217c0"
+    },
+    {
+      "row": 20527,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "637c974f36ac1d4d45a1a1fb5c5589d8fdd659ae188719f157d7ae1a78b1e247",
+      "record_sha256": "5a6fc645fe598bd5b379463dd7fd850b1b95eb80b6b6a2f2fcbad7ba3e983154"
+    },
+    {
+      "row": 20532,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "61e66024c55643c9a23ea15388070b64e870fff5f593f23b0c9bdd28c22643fb",
+      "record_sha256": "dde5225498c366f06f83a31515d37c5dffc4a58c7c04c890976343ee5a89eac5"
+    },
+    {
+      "row": 20549,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "e6c58e76685308e29d15f011ed935bb8062765d6851eea0e1574aee37dbfe6a1",
+      "record_sha256": "99babca0f20302ec5e0efc590b53852b07fd5d05fd9181cf409872f116e8fd01"
+    },
+    {
+      "row": 20556,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "42185f5ec33eff696324e1cc82cb7ad66049899582aa750a1149195cdea10288",
+      "record_sha256": "bc5c513851c2dc1edc8b397c082013c77eded84f1ed9bd9b9cfe877cc711e94b"
+    },
+    {
+      "row": 20584,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "bcc61ee6681409e798409960a0ba94dfd16c1fd8f96b7e9cbf4ef1c60b192071",
+      "record_sha256": "86b128668c21c8b7683cd402483844592b2e840065c8a901dc84f0aa6ff56bc2"
+    },
+    {
+      "row": 20587,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "d5892a8a552840a6b989c12c8a025a21e555f4ca7aedbd8cb04461e62dfba4a0",
+      "record_sha256": "bc32c250fc0c196f9717c671405b8902b679b2706ed7063d791c6393ed6056db"
+    },
+    {
+      "row": 20590,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "7e6fd32c4f3b2f449d81e75e2070cf7944145170f6f3a8d39be6e0b0591c09f4",
+      "record_sha256": "f04bc8a542ab980386c7551ea03798c447fd8790f44fe53c3476488d5970768d"
+    },
+    {
+      "row": 20591,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "e88f99c1295a472570ef8246973b965ab0bbc8f619fddfa45b29efe32abecdb9",
+      "record_sha256": "5d28bbcb958986100e96c269f3b6e4f5fa6ae3c3ff351565b693bf797afbc67c"
+    },
+    {
+      "row": 20593,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "cd207edc3b093f5666607a1f4cd688016a43a4504914966146e7a14bc4e97b1b",
+      "record_sha256": "c006df3d8f8ae850c113e77e54f332e0f711a7907e45b51ebfb46a5810f306e8"
+    },
+    {
+      "row": 20596,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "00c54af0e7748e3b86db0485609c50f49376f6d5c7e008c425c25dc33626d21f",
+      "record_sha256": "0f55d34dc0d0a2e60c37e4899da00e4c36241a6767a115918d2cbce40482eb8a"
+    },
+    {
+      "row": 20599,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "884e04be3a085c970db92f09b56667608f470aa7fd2175049e04ffffe1c32697",
+      "record_sha256": "b76662120a3f8833b1edf21bbc98a1525951777c4ac4169a4dd103a96066b9ab"
+    },
+    {
+      "row": 20601,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "cb7c6821d8b66cda3cc45f580665c2185d7fd23c796bd413fbb403f07bf590b9",
+      "record_sha256": "52cf92aa31f4c6b4486e13786a80e699b2517ad290d0fbe74bac2be2d60b819e"
+    },
+    {
+      "row": 20616,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "934c27ffc7a365777955598c3d7be5a90c448e8ab7c5170b186b839b87da1462",
+      "record_sha256": "6ab51ec80d02936e1be3a962884db0c25ffa45ff5dd9b79a36733f8847d7a86f"
+    },
+    {
+      "row": 20629,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "91ca0b0b7b166232aa65967334e5a24327f000b120733e01f08866055e6fbcde",
+      "record_sha256": "5867099660c2388c1fe739ecf5b7368a6ea51c6b0008c8099710afe292432ce0"
+    },
+    {
+      "row": 20632,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "625f49d17f782b4a920ba4dd8dbac8aaa78cd2a1011033fd207a38641cd653de",
+      "record_sha256": "b326d7b3da2bbbd0e70d3f50fee9e41fa2eacc5a8535906538beb8b50f61233d"
+    },
+    {
+      "row": 20635,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "09b6b1be38bde4c838400050429cf6acea526b512f36d52dab2395ebacf0c601",
+      "record_sha256": "061ecef9daf8b681921d74f60720607d9612ba0614fa04f5ac502e291ff907e6"
+    },
+    {
+      "row": 20640,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "ae054cc7e27ee8ccbfc7f71cf5e3da243dd63aeed090ef701133cd1f130a8e6c",
+      "record_sha256": "1413f8abd1a46fcb6d7bd0fbc2da12c8a851d0ac74a7edbc11563f69b2086e5a"
+    },
+    {
+      "row": 20642,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "5ca8e9aec925324680af904641d6d0a98daac39caceaad1f4cbb083e72cd29b1",
+      "record_sha256": "2f49dcc1615ebd17dd15ffc23cd57d49d30c2b62df025ed8b099a9a4d883bfe5"
+    },
+    {
+      "row": 20644,
+      "type": "GSM_SV",
+      "original_question_sha256": "4802c9b94f0942c74e272cb19d7af2538d9b0bea25464ec63902d44afe177510",
+      "record_sha256": "a33e9f68f0a829920c0748925d721b156d380ccea90bb5ce1feef1ca24c97eb0"
+    },
+    {
+      "row": 20650,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "2f2154ea36009825f0c4fccbb4d1ac215c0cd8cedd5191f577653d35dc301b67",
+      "record_sha256": "c62610365c09156837df41da1580064088224867b829a8a5ee8615ef838334af"
+    },
+    {
+      "row": 20654,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "91318c5b6f895ceba0f80326295abf0e0f9304fc6ec4b3f099095a31b5df038b",
+      "record_sha256": "e976e951eda67ad4bc10aba2f0ea995b0a3cdf73d3ce805a1068a26eaf390910"
+    },
+    {
+      "row": 20656,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "056d7d5005c554364f2d61632d80a4329945b30333062a9dc2e75c9081a4efe2",
+      "record_sha256": "4c20424aa20f028ab7936f1c40cef669841f64b931bf55bcc20d0234ab2472b5"
+    },
+    {
+      "row": 20658,
+      "type": "MATH_FOBAR",
+      "original_question_sha256": "52a2efbef3c9ca45f8967c52d3e7dc2df1fe379ca369d045869dd91603ed0c61",
+      "record_sha256": "12a99f02ea1b506cf3f5ffe8b61c5c44ed2d7f3113440972d8044fa59b2e34fa"
+    },
+    {
+      "row": 20672,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "0de4175a077fa90b779af2e622d444396bede6e3c4ac5623ddd046590b8c2cf0",
+      "record_sha256": "b1ec8eb3edc18b367a3e0cee27be21927703b783aac9c87b2b73284d870b33ad"
+    },
+    {
+      "row": 20675,
+      "type": "MATH_SV",
+      "original_question_sha256": "c6bc46e2ed5c526951c57ea48cd31e458c796aa94329295ce77e528c231192c9",
+      "record_sha256": "b0c04e9a3890507a867cf91a3849077ad077299c3b0d08fc9d6cbe6a0a90aff4"
+    },
+    {
+      "row": 20683,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "7840608ef93f39b7555d444c28e03c1c0084787ed422fed228560336feeed8b3",
+      "record_sha256": "0fd78e146d6250868ec8f85296fe6f4058d2ff087b6ea6ee3b5d5dbe46d75280"
+    },
+    {
+      "row": 20686,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "4ed05d7ab7c9086ec0c328bc9eb04dd13d01c5ce181dd495d6aa4a6bd65731df",
+      "record_sha256": "1b3b9571703aee9b3e8e27d5ddfcde9935c0d1b5ce9e06df43ac918e5c765100"
+    },
+    {
+      "row": 20691,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "d48e4aefa95856d3dae821efc7a7d4d263c91eda245a1c4611ac20b7e2cac4fe",
+      "record_sha256": "b97090a833e5f6d46ee7a774987a03ffcbd640f32686426d9332b08ce7fc1daf"
+    },
+    {
+      "row": 20696,
+      "type": "MATH_SV",
+      "original_question_sha256": "d899a77ac911e3412a62f860652c5dc89ac9c12dc7aa785f48e3d93af204fa1c",
+      "record_sha256": "dddf554e813d59bc09979c8ee08bff618615c5d1f1c5940bfa9b1fbd09ae1e54"
+    },
+    {
+      "row": 20702,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "3363d1cb371f459a7a2471108f1bb09e488ded588305c3385288c42ce11bdf8c",
+      "record_sha256": "131b01dd63f2734267cdb293044bb6384ee2b6c070ee3c346e367c700c5e7dde"
+    },
+    {
+      "row": 20705,
+      "type": "MATH_AnsAug",
+      "original_question_sha256": "86e95c4505d3fb889b75f251a23802f4520cf8616982e15999447ba171a0f126",
+      "record_sha256": "fab64a658b0179c484e2c40306c0066709d53cb0727860112efaacbfbe062b9f"
+    },
+    {
+      "row": 20712,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "ff4387dcd17eeac7d6a9a30e683b6f35cbb5b1c9006d5e361b973a0fd3953b81",
+      "record_sha256": "8204e95995bc424bbf7d622f051955aa6067db47b0a4211994432b9477a3cd8e"
+    },
+    {
+      "row": 20715,
+      "type": "GSM_SV",
+      "original_question_sha256": "f5912a796bf6a39eade2d2167b3b81b6944719f958ac6d3f79690ebbd5e2ee72",
+      "record_sha256": "66c945d8efeeacf0c300b6481bce9eda86af7c218d28ba6c93baa3a5675a8e52"
+    },
+    {
+      "row": 20719,
+      "type": "MATH_Rephrased",
+      "original_question_sha256": "8d69bff0776d969405b59c178a374e8ca8470e66811308db1774b5fd1b21e191",
+      "record_sha256": "703a77fbef0a85b2af066b6e90b1ca47c1cc54da5bbb1863be6d91a81e3aa078"
+    },
+    {
+      "row": 20721,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "0d8ee82e2a485956c45952eae976ca4aa455e56b5e92b57a934cf8e112bb97cc",
+      "record_sha256": "ae79f6c455bcc299e08b832cdf3eff86fd7aa3a459d79ed17c96b3022e4bd0ee"
+    },
+    {
+      "row": 20723,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "9fd2626d0d6e8f494d9a60094cc0dc7d01be7ef5f63d9f8e6d4159db9c6eb7da",
+      "record_sha256": "afb48c538cf032a2ef2650fd80f547950446308b30f37c37e1a197d9971f69b2"
+    },
+    {
+      "row": 20724,
+      "type": "GSM_AnsAug",
+      "original_question_sha256": "1050d3d7c6b96a4f85c9f043f38bcdc4ff4611560bfd251e3397832f458cf6ca",
+      "record_sha256": "2fc35870f5b0e0b78b6a7857e17172bd4f68e78c4ff2c4c697bc30c8b109f86a"
+    },
+    {
+      "row": 20726,
+      "type": "GSM_FOBAR",
+      "original_question_sha256": "b83fe97964fb66ac6de08fbf6f9f26e69f16d0cddc0efab50ce6929896a72ed3",
+      "record_sha256": "d4302d71d803666c543e54e81e2620e9046f291dfbfca8e267e36a86deb4939f"
+    },
+    {
+      "row": 20734,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "aea3c7439650c0476c9b8d5bc13af6d7487d3b2d94a695b47dfbacb3ca1d700b",
+      "record_sha256": "ccd9c7b2e611b4f074fa17a454bf7ff90f2bab76a1343d47ea39f7279d016369"
+    },
+    {
+      "row": 20740,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "f3d3e558a29b99b5a88b084e4335439aa51a60e8006ccd2b6c74231237ff8630",
+      "record_sha256": "762b16155e8cc2e0fad06139cfa79d29b64bd98f562506966d71307fa6d70b06"
+    },
+    {
+      "row": 20752,
+      "type": "GSM_Rephrased",
+      "original_question_sha256": "63fbfddb1615439cc8ceae7333d4e545a11db905707c8e1c12c1d4c413853a84",
+      "record_sha256": "f0290fb542b601e9563a114c7692eeb5f7c1ab5d4ed4696099238138775bbf87"
+    }
+  ]
+}
