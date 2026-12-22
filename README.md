@@ -1,355 +1,111 @@
-# Science-Calibrated Quantization of DeepSeek-R1-Distill-Llama-70B
+# Science-calibrated quantization of DeepSeek-R1-Distill-Llama-70B
 
-End-to-end pipeline to **quantize a 70B reasoning model** (`deepseek-ai/DeepSeek-R1-Distill-Llama-70B`) to **Q4_K_M GGUF** using **science-domain calibration** from the MetaMathQA dataset, with:
+This project uses a MetaMathQA importance matrix to quantize [DeepSeek-R1-Distill-Llama-70B](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B) to Q4_K_M with llama.cpp. “Science” refers to the math reasoning calibration corpus.
 
-- **BF16 → GGUF conversion**
-- **Generic vs. science importance matrices (imatrix)**
-- **llama.cpp Q4_K_M quantization**
-- **Perplexity + throughput benchmarks** on math reasoning text
-- All scripts tuned for a **single A100 80GB** GPU
+[Download the 42.52 GB GGUF](https://huggingface.co/ErikFeng/DeepSeek-R1-Distill-Llama-70B-Science-Q4_K_M-GGUF) · [Clean evaluation text](data/eval_science_clean.txt) · [Run details and checksums](results/clean/results.json)
 
-**Hugging Face model:** https://huggingface.co/ErikFeng/DeepSeek-R1-Distill-Llama-70B-Science-Q4_K_M-GGUF
+> **Evaluation correction.** All 885 nonblank lines in the old `eval_science.txt` also occur in the science calibration text. The file contains fragments of multiline examples. The old `results/ppl_*.txt` and associated prompt timings are superseded. They remain for provenance only. Scores across the two corpora are not directly comparable.
 
----
+## Results on 128 held-out MetaMathQA examples
 
-## 1. Project Goals
+The published science quant had the lowest measured perplexity (PPL) on this sample. Its GGUF is **69.9% smaller** than the BF16 reference and its PPL was within **0.11%** of BF16. The paired comparisons leave room for a small improvement or degradation on new examples.
 
-1. **Demonstrate 70B‑scale LLM quantization** end-to-end using open tools (`llama.cpp`, GGUF).
-2. **Compare generic vs. science-domain calibration** via llama.cpp’s importance matrix:
-   - Generic imatrix from WikiText‑style data.
-   - Science imatrix from the MetaMathQA math reasoning dataset.
-3. **Quantify the tradeoff**:
-   - Speedup vs. BF16 (tokens/sec).
-   - Perplexity on math reasoning text (MetaMathQA subset).
-4. Document the **practical pitfalls** you hit:
-   - CUDA memory constraints on a single A100.
-   - `inf detected in blk.3.attn_q.weight` during imatrix.
-   - Git LFS + Hugging Face hosting of 40+ GB GGUFs.
+| Model | Size (GB) | PPL ↓ | Reported SE | Prompt tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| Published science Q4_K_M | 42.52 | **2.6097** | 0.04361 | 196.50 |
+| Rebuilt generic Q4_K_M | 42.52 | 2.6112 | 0.04368 | 171.88 |
+| Unsloth BF16 | 141.12 | 2.6125 | 0.04381 | 121.79 |
 
----
+All three runs used one NVIDIA A100 80 GB PCIe with `llama-perplexity -c 512 -b 2048 --chunks -1 -ngl 40`. Sizes are decimal GB. The science quant processed prompts 1.61× as fast as BF16 in this run. These single-run timings measure prompt processing only. Generation speed and math problem-solving accuracy were outside the scope of this test.
 
-## 2. Repository Structure
+### Paired comparison
 
-```text
-.
-├── README.md                        # This file
-├── scripts/
-│   ├── prepare_generic_wikitext.py  # Pull & format WikiText-2 calibration data
-│   ├── prepare_science_data.py      # Pull & format MetaMathQA calibration/eval data
-│   ├── run_imatrix_generic.sh       # Compute generic imatrix
-│   ├── run_imatrix_science.sh       # Compute science imatrix
-│   ├── quantize_generic.sh          # Q4_K_M quantization with generic imatrix
-│   ├── quantize_science.sh          # Q4_K_M quantization with science imatrix
-│   ├── eval_perplexity.sh           # Run llama-perplexity for BF16 + quantized models
-│   └── eval_bench.sh                # Run llama-bench throughput benchmarks
-├── data/
-│   ├── generic_calibration.txt      # WikiText-2-based calibration text
-│   ├── science_calibration.txt      # MetaMathQA-based calibration text
-│   └── eval_science.txt             # MetaMathQA eval subset
-├── imatrix/
-│   ├── imatrix_generic.dat          # Generic importance matrix
-│   └── imatrix_science.dat          # Science importance matrix
-├── models/
-│   ├── DeepSeek-R1-Distill-Llama-70B-f16.gguf           # BF16 base GGUF
-│   ├── DeepSeek-R1-Distill-Llama-70B-Q4_K_M-generic.gguf # Generic Q4_K_M
-│   └── DeepSeek-R1-Distill-Llama-70B-Q4_K_M-science.gguf # Science Q4_K_M
-└── results/
-    ├── ppl_bf16.txt
-    ├── ppl_q4_generic.txt
-    ├── ppl_q4_science.txt
-    ├── bench_bf16.txt
-    ├── bench_q4_generic.txt
-    └── bench_q4_science.txt
-````
+Relative change is `100 × (science PPL / reference PPL − 1)`. Negative values favor science. Both 95% intervals cross zero. **The results establish neither superiority nor equivalence.**
 
-Not everything is under git (especially `models/`). Large artifacts live on Hugging Face. This repo stores:
+| Reference | PPL difference | Relative change | Paired 95% bootstrap interval | Two-sided sign-flip p |
+| --- | ---: | ---: | ---: | ---: |
+| BF16 | −0.0028 | −0.1072% | −0.3865% to +0.1738% | 0.469 |
+| Generic Q4_K_M | −0.0015 | −0.0574% | −0.3246% to +0.1931% | 0.675 |
 
-- Scripts
-    
-- Configs
-    
-- Logs
-    
-- A small sample of calibration/eval text
-    
+The runs used identical sequences of 29,801 token IDs including BOS. [The pinned scorer](https://github.com/ggml-org/llama.cpp/blob/ec7f3ac9ab33e46b136eb5ab6a76c4d81f57c7f1/examples/perplexity/perplexity.cpp#L610-L650) evaluated 255 targets in each of 58 full windows (14,790 total) and dropped the final 105 tokens. The SE column comes from each individual run. The paired tests use the same text across models.
 
----
+The logs record cumulative PPL rounded to four decimals. We reconstructed approximate window losses by differencing successive values of `j × ln(cumulative PPL at window j)`. We paired the models in 29 blocks of two consecutive windows, resampled the blocks jointly 20,000 times and applied a two-sided sign-flip test to the block differences. The analysis is exploratory because examples can cross block boundaries. Using single windows or allowing for rounding gave the same conclusion.
 
-## 3. Requirements
+### Which weights were tested?
 
-- **Hardware**
-    
-    - 1× NVIDIA A100 80GB (tested); other high‑VRAM GPUs may work with tweaked `-ngl`.
-        
-- **Software**
-    
-    - Ubuntu 22.04 / 24.04
-        
-    - CUDA 12.x
-        
-    - CMake, GCC 11+ / 13+
-        
-    - Python 3.10+
-        
-    - `llama.cpp` (commit `ec7f3ac9a` / build 4514, CUDA enabled)
-        
-    - `huggingface_hub`, `datasets`
-        
+We evaluated the [published science GGUF](https://huggingface.co/ErikFeng/DeepSeek-R1-Distill-Llama-70B-Science-Q4_K_M-GGUF/tree/edf49b94c91a9b3a39e2d28202db3d35e2e30f5c) unchanged. The reference was [Unsloth’s public BF16 conversion](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF/tree/732dd974083ea5877d7b6d788b36fe7c2e5eab36/BF16). We rebuilt the generic Q4_K_M from that conversion using the [archived WikiText-2 importance matrix](https://github.com/Phangzs/science-calibrated-llm-quantization/blob/36193863bbd23c42d6d1206b773bd587769f33f4/imatrix/imatrix_generic.dat). The original local BF16 and generic files were unavailable for byte comparison. The science and generic matrices record 367 and 4,204 calibration windows respectively, so this comparison cannot isolate the effect of calibration domain alone.
 
----
+## Verify the holdout and replay the statistics
 
-## 4. Quickstart (high level)
+The [MetaMathQA source](https://huggingface.co/datasets/meta-math/MetaMathQA/tree/aa4f34d3d2d3231299b5b03d9b3e5a20da45aa18) stores multiline questions and answers. The new set keeps 128 complete `User:` / `Assistant:` pairs in source order. The published calibration text matches rows 1–2,001. To cover the longer prefix produced by the preparation script, selection excludes rows 1–20,001.
 
-1. **Clone `llama.cpp` and build with CUDA**
-    
-    ```bash
-    git clone https://github.com/ggerganov/llama.cpp.git
-    cd llama.cpp
-    cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON
-    cmake --build build -j"$(nproc)"
-    ```
-    
-2. **Download base model (HF) and convert to BF16 GGUF**
-    
-    ```bash
-    huggingface-cli download deepseek-ai/DeepSeek-R1-Distill-Llama-70B \
-      --local-dir models/DeepSeek-R1-Distill-Llama-70B \
-      --local-dir-use-symlinks False
-    
-    python3 convert_hf_to_gguf.py \
-      --outtype bf16 \
-      --outfile models/DeepSeek-R1-Distill-Llama-70B-f16.gguf \
-      models/DeepSeek-R1-Distill-Llama-70B
-    ```
-    
-3. **Prepare calibration and eval data**
-    
-    - Generic: WikiText‑2 via `Salesforce/wikitext` (`wikitext-2-raw-v1`).
-        
-    - Science: MetaMathQA via `meta-math/MetaMathQA` (math reasoning Q/A with CoT). ([Hugging Face](https://huggingface.co/datasets/meta-math/MetaMathQA?utm_source=chatgpt.com "meta-math/MetaMathQA · Datasets at Hugging Face"))
-        
-    
-    Example:
-    
-    ```bash
-    python scripts/prepare_generic_wikitext.py
-    python scripts/prepare_science_data.py
-    ```
-    
-    You end up with:
-    
-    - `data/generic_calibration.txt`
-        
-    - `data/science_calibration.txt`
-        
-    - `data/eval_science.txt`
-        
-4. **Compute importance matrices**
-    
-    ```bash
-    bash scripts/run_imatrix_generic.sh
-    bash scripts/run_imatrix_science.sh
-    ```
-    
-    These wrap `llama-imatrix` with something like:
-    
-    ```bash
-    ./llama.cpp/build/bin/llama-imatrix \
-      -m models/DeepSeek-R1-Distill-Llama-70B-f16.gguf \
-      -f data/science_calibration.txt \
-      --chunk 512 \
-      -ngl 40 \
-      --save-frequency 50 \
-      -o imatrix/imatrix_science.dat
-    ```
-    
-5. **Quantize to Q4_K_M**
-    
-    ```bash
-    bash scripts/quantize_generic.sh
-    bash scripts/quantize_science.sh
-    ```
-    
-    Example:
-    
-    ```bash
-    ./llama.cpp/build/bin/llama-quantize \
-      --imatrix imatrix/imatrix_science.dat \
-      models/DeepSeek-R1-Distill-Llama-70B-f16.gguf \
-      models/DeepSeek-R1-Distill-Llama-70B-Q4_K_M-science.gguf \
-      Q4_K_M
-    ```
-    
-6. **Evaluate perplexity and throughput**
-    
-    ```bash
-    bash scripts/eval_perplexity.sh
-    bash scripts/eval_bench.sh
-    ```
-    
+The filter checks each query and original question against both fields in the excluded prefix and earlier accepted examples. It checks full answers separately. All comparisons use Unicode NFKC, case folding and collapsed whitespace. This guards against normalized duplicates in the science calibration data. It cannot rule out paraphrases or overlap with the base model’s training data.
 
----
-
-## 5. Evaluation Results
-
-### 5.1 Perplexity on math reasoning text
-
-Using `llama-perplexity` with `eval_science.txt` (MetaMathQA subset):
+The [manifest](data/eval_science_clean.manifest.json) records the dataset revision, row numbers and SHA-256 hashes. The [run files](results/clean/) include the configuration, model hashes and log excerpts with all 58 cumulative scores for each model. From the repository root, run the following with Python 3.9+ and the standard library. Both checks work offline without model weights or a GPU.
 
 ```bash
-./llama.cpp/build/bin/llama-perplexity \
-  -m <MODEL> \
-  -f data/eval_science.txt \
-  --chunks -1 \
-  -ngl 40
+python3 scripts/prepare_eval.py --check
+python3 scripts/paired_ppl.py
 ```
 
-Summarized results:
+To replay selection, use `python3 scripts/prepare_eval.py --out /tmp/metamath-holdout` with a fresh output directory. It retrieves the first 32 MiB of the pinned dataset and checks the output hashes. With a local dataset, use `python3 scripts/prepare_eval.py --check --json /path/to/MetaMathQA-395K.json` instead.
 
-|Model|Type|PPL (↓)|Std. error|
-|---|---|---|---|
-|BF16 baseline|BF16 GGUF|**9.74**|± 0.29|
-|Q4_K_M (generic imatrix)|Q4_K_M + Wiki|**9.71**|± 0.29|
-|Q4_K_M (science imatrix)|Q4_K_M + MetaMathQA|**9.77**|± 0.29|
+## Rerun the 70B comparison
 
-Takeaways:
+Use Linux, a C++ toolchain, CMake, CUDA and the Hugging Face `hf` CLI. The commands below target the A100. Allow for about 226 GB of model files plus build and cache space, and enough host RAM for partial GPU offload. Use a fresh `models/` directory for this run. For inference alone, build `llama-cli` and download only the science GGUF.
 
-- All models are **within ~0.5%** of each other.
-    
-- Differences are smaller than the estimated uncertainty (~3%).
-    
-- Q4_K_M with either imatrix **preserves BF16-level perplexity** on MetaMathQA‑style text.
-    
+```bash
+git clone https://github.com/ggml-org/llama.cpp.git
+git -C llama.cpp checkout ec7f3ac9ab33e46b136eb5ab6a76c4d81f57c7f1
+cmake -S llama.cpp -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release \
+  -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=80 -DLLAMA_CURL=OFF
+cmake --build llama.cpp/build -j 8 --target llama-cli llama-perplexity llama-quantize llama-imatrix
 
-### 5.2 Throughput on A100 80GB
-
-Prompt‑eval throughput recorded by `llama-perplexity`:
-
-|Model|Type|Tokens/sec (↑)|
-|---|---|---|
-|BF16 baseline|BF16 GGUF|~**73** t/s|
-|Q4_K_M (generic imatrix)|Q4_K_M + Wiki|~**164** t/s|
-|Q4_K_M (science imatrix)|Q4_K_M + MetaMathQA|~**152** t/s|
-
-Takeaways:
-
-- **~2× speedup** over BF16 for Q4_K_M, on a single A100 80GB with `-ngl 40`.
-    
-- Science and generic Q4_K_M are similar in speed; small differences are within normal variance.
-    
-
----
-
-## 6. Implementation Notes & Gotchas
-
-### 6.1 `inf detected in blk.3.attn_q.weight` during imatrix
-
-While running `llama-imatrix` on the 70B BF16 GGUF, `llama.cpp` reported:
-
-```text
-inf detected in blk.3.attn_q.weight
+hf download ErikFeng/DeepSeek-R1-Distill-Llama-70B-Science-Q4_K_M-GGUF \
+  DeepSeek-R1-Distill-Llama-70B-Q4_K_M-science.gguf \
+  --revision edf49b94c91a9b3a39e2d28202db3d35e2e30f5c --local-dir models
+hf download unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF \
+  --include 'BF16/*.gguf' --revision 732dd974083ea5877d7b6d788b36fe7c2e5eab36 --local-dir models
 ```
 
-By default, this check aborts the imatrix computation. For this project:
+Keep all three BF16 shards together and pass the first one to llama.cpp. This comparison uses the **archived** generic matrix. The last argument to `llama-quantize` is the CPU thread count used in the run. Adjust it to your machine.
 
-- The check in `examples/imatrix/imatrix.cpp` was modified to **clamp non‑finite values to `0.0f` and continue**, instead of returning an error.
-    
-- The code was then rebuilt:
-    
-    ```bash
-    rm -rf llama.cpp/build
-    cmake -B llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON
-    cmake --build llama.cpp/build -j"$(nproc)"
-    ```
-    
+```bash
+export BF16_MODEL=models/BF16/DeepSeek-R1-Distill-Llama-70B-BF16-00001-of-00003.gguf
+./llama.cpp/build/bin/llama-quantize --imatrix imatrix/imatrix_generic.dat \
+  "$BF16_MODEL" models/DeepSeek-R1-Distill-Llama-70B-Q4_K_M-generic.gguf Q4_K_M 128
+bash scripts/eval_perplexity.sh
+```
 
-This behavior only affects **imatrix statistics during quantization**, not the runtime model behavior.
+The evaluation script checks the holdout and writes three logs to a fresh `results/local-*` directory. Compare your input hashes and window counts with [the archived run](results/clean/results.json). The paired script replays the archived run from its logs and matching metadata. The older `results/bench_*.md` files come from a separate synthetic benchmark.
 
-### 6.2 Memory tuning
+## Build new importance matrices and quants
 
-- `-ngl 40` (40 layers on GPU) and `--chunk 512` were used on an A100 80GB.
-    
-- If you hit OOM:
-    
-    - Lower `-ngl` (e.g., 30 or 20).
-        
-    - Or lower `--chunk` (e.g., 256).
-        
+In the pinned `llama-imatrix`, [`--chunk` is an alias for `--from-chunk`](https://github.com/ggml-org/llama.cpp/blob/ec7f3ac9ab33e46b136eb5ab6a76c4d81f57c7f1/common/arg.cpp#L1742-L1747). The old `--chunk 512` [skipped 512 windows](https://github.com/ggml-org/llama.cpp/blob/ec7f3ac9ab33e46b136eb5ab6a76c4d81f57c7f1/examples/imatrix/imatrix.cpp#L447-L454), or 262,144 tokens at a context of 512. Both calibration scripts now use `-c 512 --chunks -1` to process all full windows from the beginning. The scores above predate any rebuild with these corrected settings.
 
-### 6.3 Hugging Face + Git LFS
+Use the bundled `data/science_calibration.txt` and `data/generic_calibration.txt` with the same `BF16_MODEL` setting as above. For a single local conversion the default path is `models/DeepSeek-R1-Distill-Llama-70B-f16.gguf`.
 
-- GGUF files (~40 GB) must be tracked with LFS:
-    
-    ```bash
-    git lfs install
-    echo "*.gguf filter=lfs diff=lfs merge=lfs -text" >> .gitattributes
-    git add .gitattributes
-    git add models/DeepSeek-R1-Distill-Llama-70B-Q4_K_M-science.gguf
-    git commit -m "Track GGUF with LFS"
-    git push origin main
-    ```
-    
+```bash
+bash scripts/run_imatrix_science.sh
+bash scripts/run_imatrix_generic.sh
+bash scripts/quantize_science.sh
+bash scripts/quantize_generic.sh
+QUANT_DIR=models/full bash scripts/eval_perplexity.sh
+```
 
----
+The scripts write to `imatrix/full/` and `models/full/` so the archived matrices and published model stay intact. Record new scores separately. The original calibration build used a local patch to replace non-finite values with zero after an `inf detected in blk.3.attn_q.weight` error. The pinned upstream build above does not include that patch. If the error recurs, investigate the input and numerical settings before using the matrix.
 
-## 7. How to Use the Science‑Calibrated GGUF
-
-Example `llama.cpp` usage:
+## Run the published GGUF
 
 ```bash
 ./llama.cpp/build/bin/llama-cli \
   -m models/DeepSeek-R1-Distill-Llama-70B-Q4_K_M-science.gguf \
-  -ngl 40 \
-  -c 4096 \
-  -n 256 \
-  -p "Solve the following math problem step by step:\n\nA tank contains 120 liters of water and drains at 5 liters per minute. How long until it is empty?"
+  -ngl 40 -c 4096 -n 256 \
+  -p "A tank holds 120 liters and drains at 5 liters per minute. When will it be empty?"
 ```
 
-You can also import the GGUF into:
+The GGUF also works in compatible runtimes such as LM Studio. Quantization adds no safety tuning. Verify solutions independently before relying on them.
 
-- LM Studio
-    
-- Ollama
-    
-- Other GGUF‑aware engines
-    
+## Credits and license
 
-for more user‑friendly inference.
-
----
-
-## 8. Limitations & Future Work
-
-- **No additional safety tuning** was performed; behavior is inherited from the base DeepSeek‑R1 distill model.
-    
-- PPL differences between generic and science imatrix are **not statistically significant** at Q4_K_M on this eval slice.
-    
-- Future directions:
-    
-    - Try more aggressive quantization (e.g., `Q3_K_M`, `Q2_K`) where domain‑specific imatrix may matter more.
-        
-    - Construct more extreme math‑only eval sets (long proofs, symbolic derivations).
-        
-    - Explore calibration on other STEM datasets (e.g., code/math hybrids).
-        
-
----
-
-## 9. Acknowledgements
-
-- **Base model:** DeepSeek team for `DeepSeek-R1-Distill-Llama-70B`. ([Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B?utm_source=chatgpt.com "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"))
-    
-- **Math dataset:** MetaMath / MetaMathQA authors for the dataset and paper. ([arXiv](https://arxiv.org/abs/2309.12284?utm_source=chatgpt.com "MetaMath: Bootstrap Your Own Mathematical Questions for Large Language Models"))
-    
-- **Tooling:** `llama.cpp` maintainers and contributors.
-    
-
----
-
-## 10. License
-
-- The underlying model follows the license of `deepseek-ai/DeepSeek-R1-Distill-Llama-70B` (MIT at the time of this project). ([Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B?utm_source=chatgpt.com "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"))
-    
-- Calibration data is derived from MetaMathQA, which is itself derived from GSM8K and MATH training sets; see the original repositories for details. ([Hugging Face](https://huggingface.co/datasets/meta-math/MetaMathQA?utm_source=chatgpt.com "meta-math/MetaMathQA · Datasets at Hugging Face"))
-    
-- This repository’s code and configuration files may be used under the MIT license unless stated otherwise.
+Thanks to [DeepSeek](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B), [Unsloth](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF), the [MetaMath authors](https://arxiv.org/abs/2309.12284), the [WikiText contributors](https://huggingface.co/datasets/Salesforce/wikitext) and [llama.cpp](https://github.com/ggml-org/llama.cpp) contributors. This repository’s code and configuration are MIT licensed unless otherwise stated. See the [base model terms](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B#license) and [MetaMathQA dataset card](https://huggingface.co/datasets/meta-math/MetaMathQA) for upstream terms and sources, including GSM8K and MATH.
